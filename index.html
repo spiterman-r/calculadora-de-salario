@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+     
+</head>
+<body>
+     <div class="row d-flex justify-content-center mt-3">
+        <div class="col-6">
+            <div id="app1" class="card">
+                <div class="card-body">
+                    <h5 class="card-title">EL PAGADOR</h5>
+                    <div class="row g-2">
+                    <div class="col-md">
+                        <div class="form-floating">
+                            <input v-model="nhoras" type="number" class="form-control" id="floatingInputGrid" >
+                            <label for="floatingInputGrid">Horas Trabajadas</label>
+                        </div>
+                    </div>
+                    <div class="col-md">
+                        <div class="form-floating">
+                            <input v-model="vhora" type="number" class="form-control" id="floatingInputGrid" >
+                            <label for="floatingInputGrid">Valor por Hora</label>
+                        </div>
+                    </div>
+                    <div class="col-md">
+                        <div class="form-floating">
+                            <input :value="salarioBasico" type="number" class="form-control" id="floatingInputGrid" readonly>
+                            <label for="floatingInputGrid">Salario basico</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row d-flex mt-3">
+                    <div class="col-4">
+                        <h6 class="deduaport">DEDUCCIONES</h6>
+                    </div>
+                </div>
+                <div class="row g-2">
+                    <div class="col-md">
+                        <div class="form-floating">
+                            <input v-model="salud" type="number" class="form-control" id="floatingInputGrid" >
+                            <label for="floatingInputGrid">Salud %</label>
+                        </div>
+                    </div>
+                    <div class="col-md">
+                        <div class="form-floating">
+                            <input v-model="pension" type="number" class="form-control" id="floatingInputGrid" >
+                            <label for="floatingInputGrid">Pension %</label>
+                        </div>
+                    </div>
+                    <div class="col-md">
+                        <div class="form-floating">
+                            <input v-model="icbf" type="number" class="form-control" id="floatingInputGrid">
+                            <label for="floatingInputGrid">ICBF %</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-2 mt-2">
+                    <div class="col-md">
+                        <div class="form-floating">
+                            <input :value="dedu_salud" type="number" class="form-control" id="floatingInputGrid" readonly >
+                            <label for="floatingInputGrid"> $ Salud </label>
+                        </div>
+                    </div>
+                    <div class="col-md">
+                        <div class="form-floating">
+                            <input :value="dedu_pension" type="number" class="form-control" id="floatingInputGrid" readonly >
+                            <label for="floatingInputGrid"> $ Pension </label>
+                        </div>
+                    </div>
+                     <div class="col-md">
+                        <div class="form-floating">
+                            <input :value="dedu_icbf"  type="number" class="form-control" id="floatingInputGrid" readonly>
+                            <label for="floatingInputGrid">$ ICBF </label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row g-2 mt-2">
+                    <div class="col-md">
+                        <div class="form-floating">
+                            <input :value="total_deduccion" type="number" class="form-control" id="floatingInputGrid" readonly >
+                            <label for="floatingInputGrid"><b>$ Total Deducciones</b></label>
+                        </div>
+                    </div>
+                <div class="row d-flex mt-3">
+                    <div class="col-4">
+                        <h6 class="deduaport">APORTES</h6>
+                    </div>
+                </div>
+                    <div>  
+                        <div class="row g-2">  
+                            <div class="col-md">
+                                <div class="form-floating">
+                                    <input v-model="prestamo" type="number" class="form-control" id="floatingInputGrid" >
+                                    <label for="floatingInputGrid">$ Prestamo</label>
+                                </div>
+                            </div>
+                            <div class="col-md">
+                                <div class="form-floating">
+                                    <input v-model="primas" type="number" class="form-control" id="floatingInputGrid" >
+                                    <label for="floatingInputGrid">$ Primas</label>
+                                </div>
+                            </div>
+                        </div>   
+                    </div>
+                    <div>
+                        <div class="row g-2">
+                            <div class="col-md">
+                                <div class="form-floating">
+                                    <input v-model="bonificacion" type="number" class="form-control" id="floatingInputGrid">
+                                    <label for="floatingInputGrid">% Bonificacion</label>
+                                </div>
+                            </div>
+                            <div class="col-md">
+                                <div class="form-floating">
+                                    <input :value="sum_bonificacion" type="number" class="form-control" id="floatingInputGrid" readonly>
+                                    <label for="floatingInputGrid">$ Bonificacion</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row g-2">
+                        <div class="col-md">
+                            <div class="form-floating">
+                                <input :value="total_aportes" type="number" class="form-control" id="floatingInputGrid" readonly>
+                                <label for="floatingInputGrid"><b>$ Total Aportes</b></label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row d-flex justify-content-center mt-3">
+                        <div class="col-4">
+                            <h6 class="totalpago">TOTAL A PAGAR</h6>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="row g-2">
+                            <div class="col-md">
+                                <div class="form-floating">
+                                    <input v-model="total_pago" type="number" class="form-control" id="floatingInputGrid" readonly>
+                                    <label for="floatingInputGrid"><b>$ Total pago</b></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>    
+                </div>
+            </div>
+        </div>   
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+      <script src="codigo.js"></script> 
+    
+</body>
+</html>
